@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient History</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+<h1 class="text-3xl font-bold mb-6">🧾 Patient History</h1>
+
+{% if rows|length == 0 %}
+<p class="text-gray-500">No patient history found.</p>
+{% endif %}
+
+{% for r in rows %}
+<div class="bg-white p-4 mb-4 rounded shadow">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <p><b>Patient:</b> {{ r["patient_name"] }}</p>
+            <p><b>Doctor:</b> {{ r["doctor_name"] }}</p>
+            <p><b>Language:</b> {{ r["language"] }}</p>
+            <p class="text-sm text-gray-500 mt-1">{{ r["created_at"] }}</p>
+        </div>
+
+        {% if r["image_path"] %}
+        <div>
+            <img src="/{{ r['image_path'] }}"
+                 class="max-h-40 rounded border mb-2">
+
+            <a href="/{{ r['image_path'] }}"
+               download
+               class="text-indigo-600 underline text-sm">
+                ⬇ Download Image
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <details class="mt-4">
+        <summary class="cursor-pointer text-indigo-600 font-semibold">
+            📄 View Report
+        </summary>
+
+        <pre class="whitespace-pre-wrap mt-2 bg-gray-50 p-3 rounded text-sm">
+{{ r["report"] }}
+        </pre>
+    </details>
+
+</div>
+{% endfor %}
+
+<a href="/" class="text-indigo-600 underline">← Back</a>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Imaging Diagnosis Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex justify-center p-6">
+
+<div class="bg-white w-full max-w-4xl p-8 rounded shadow">
+
+<h1 class="text-3xl font-bold text-center mb-6">
+🏥 Medical Imaging Diagnosis Agent
+</h1>
+
+<form method="POST" enctype="multipart/form-data" class="space-y-6">
+
+<!-- ================= PATIENT DETAILS ================= -->
+<h2 class="text-xl font-semibold">👤 Patient Details</h2>
+
+<div class="grid grid-cols-2 gap-4">
+
+<div class="relative">
+<label class="absolute -top-2 left-2 bg-white px-1 text-xs">Patient Name</label>
+<input name="patient_name" class="border p-2 rounded w-full" required>
+</div>
+
+<div class="relative">
+<label class="absolute -top-2 left-2 bg-white px-1 text-xs">Age</label>
+<input name="age" class="border p-2 rounded w-full">
+</div>
+
+<select name="sex" class="border p-2 rounded w-full">
+<option value="">Sex</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<div class="relative">
+<label class="absolute -top-2 left-2 bg-white px-1 text-xs">Doctor Name</label>
+<input name="doctor_name" class="border p-2 rounded w-full" required>
+</div>
+
+</div>
+
+<!-- ================= STUDY DETAILS ================= -->
+<h2 class="text-xl font-semibold">🩻 Study Details</h2>
+
+<div class="grid grid-cols-2 gap-4">
+<input name="modality" placeholder="Modality (X-ray / CT / MRI)" class="border p-2 rounded">
+<input name="study_name" placeholder="Study Name" class="border p-2 rounded">
+</div>
+
+<input type="date" name="exam_date" class="border p-2 rounded w-full">
+
+<!-- ================= LANGUAGE ================= -->
+<h2 class="text-xl font-semibold">🌐 Language</h2>
+<select name="language" class="border p-2 rounded w-full">
+<option>English</option>
+<option>Bengali</option>
+<option>Hindi</option>
+</select>
+
+<!-- ================= API KEY ================= -->
+<h2 class="text-xl font-semibold">🔑 Groq API Key</h2>
+<input type="password" name="groq_api_key"
+       class="border p-2 rounded w-full" required>
+
+<!-- ================= IMAGE UPLOAD ================= -->
+<h2 class="text-xl font-semibold">📤 Upload Medical Image</h2>
+
+<input type="file"
+       name="image"
+       accept=".png,.jpg,.jpeg,.dcm"
+       onchange="previewImage(event)"
+       class="border p-2 rounded w-full"
+       required>
+
+<!-- IMAGE PREVIEW -->
+<img id="preview"
+     class="hidden max-h-64 mx-auto mt-4 border rounded">
+
+<!-- ================= SUBMIT ================= -->
+<button class="w-full bg-indigo-600 text-white py-3 rounded text-lg">
+Analyze Image
+</button>
+
+</form>
+
+{% if error %}
+<div class="mt-4 bg-red-100 text-red-700 p-3 rounded">{{ error }}</div>
+{% endif %}
+
+{% if result_html %}
+<div class="prose mt-6">{{ result_html|safe }}</div>
+{% endif %}
+
+{% if pdf_ready %}
+<a href="/uploads/report.pdf"
+   class="block mt-4 bg-green-600 text-white text-center py-2 rounded">
+⬇ Download Report PDF
+</a>
+{% endif %}
+
+<a href="/history"
+   class="block mt-6 text-center text-indigo-600 underline">
+View Patient History
+</a>
+
+</div>
+
+<!-- ================= IMAGE PREVIEW SCRIPT ================= -->
+<script>
+function previewImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const img = document.getElementById("preview");
+    const ext = file.name.split('.').pop().toLowerCase();
+
+    // DICOM browser preview support নেই
+    if (ext === "dcm") {
+        img.classList.add("hidden");
+        alert("DICOM preview is not supported in browser.");
+        return;
+    }
+
+    img.src = URL.createObjectURL(file);
+    img.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>

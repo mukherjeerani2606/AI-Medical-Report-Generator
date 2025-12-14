@@ -1,0 +1,5 @@
+flask
+groq
+markdown
+reportlab
+python-dotenv
